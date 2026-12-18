@@ -1,0 +1,18 @@
+CREATE DATABASE RandevuTakipDB;
+GO
+USE RandevuTakipDB;
+GO
+
+CREATE TABLE Danisanlar (
+    DanisanID INT IDENTITY(1,1) PRIMARY KEY,
+    AdSoyad NVARCHAR(100) NOT NULL,
+    Telefon NVARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATE TABLE Randevular (
+    RandevuID INT IDENTITY(1,1) PRIMARY KEY,
+    DanisanID INT NOT NULL FOREIGN KEY REFERENCES Danisanlar(DanisanID) ON DELETE CASCADE,
+    TarihSaat DATETIME NOT NULL,
+    Aciklama NVARCHAR(250),
+    Durum NVARCHAR(20) DEFAULT 'Bekliyor'
+);
